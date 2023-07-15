@@ -1,0 +1,42 @@
+/* Home Carousel Starts */
+
+
+/* Home Carousel Ends */
+
+
+/* Gallery CSS Starts*/
+
+
+/* Create four equal columns that sits next to each other
+And also over write left & right padding with internal stylesheet for col*/
+
+.row>div {
+    padding: 0 4px !important;
+}
+
+img {
+    margin-top: 8px;
+    vertical-align: middle;
+}
+
+
+/* Gallery CSS Ends*/
+
+
+/* Home Page Gallery and Budget Section Start */
+
+
+/* Home Page Gallery and Budget Section End */
+
+
+/* Footer Start */
+
+.practice i {
+    font-size: 20px;
+    background-color: black;
+    border-radius: 50%;
+    color: white;
+}
+
+
+/* Footer Ends */
