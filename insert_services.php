@@ -18,11 +18,11 @@ if (isset($_POST['insert_service'])) {
   }
 }
 ?>
-<h1 class="text-center text-success" style="font-family: monotype corsiva;">Insert Service</h1>
+<h1 class="text-center text-success" style="font-family: monotype corsiva;">Insert Service Name</h1>
 <form action="" method="POST" class="mb-2">
   <div class="input-group w-90 mb-2">
     <span class="input-group-text bg-info" id="basic-addon1"><i class="fa-solid fa-receipt"></i></span>
-    <input type="text" class="form-control" name="service_title" placeholder="Insert service" aria-label="service" aria-describedby="basic-addon1">
+    <input type="text" class="form-control" name="service_title" placeholder="Insert Service Name" aria-label="service" aria-describedby="basic-addon1">
   </div>
   <div class="input-group w-10 mb-2 m-auto">
     <input type="submit" class="bg-info border-0 p-2 my-3" name="insert_service" value="Insert Service">

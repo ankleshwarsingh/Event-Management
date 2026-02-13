@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,12 +82,9 @@
 
                         <!-- Google -->
                         <a class="btn btn-primary btn-floating m-1" style="background-color: #dd4b39" href="https://www.google.co.in/maps/place/Singh+Event+Planner/@26.6756481,83.1753095,17z/data=!3m1!4b1!4m5!3m4!1s0x39913fa73d080c91:0x9ed7d52428487b83!8m2!3d26.6756481!4d83.1774982?hl=en&authuser=0" target="_blank" role="button"><i class="fab fa-google"></i></a>
-
                         <!-- Instagram -->
                         <a class="btn btn-primary btn-floating m-1" style="background-color: #ac2bac" href="https://www.instagram.com/singh_event_planner/" target="_blank" role="button"><i class="fab fa-instagram"></i></a>
-
                     </div>
-
                 </div>
                 <!--Grid row-->
             </section>
@@ -104,8 +99,6 @@
             © 2022 Copyright SinghTentHouse. All Rights Reserved.
         </div>
         <!-- Copyright -->
-   
 <!-- Footer Ends -->
- 
 </body>
 </html>

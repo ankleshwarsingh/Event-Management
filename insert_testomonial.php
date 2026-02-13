@@ -38,6 +38,7 @@ if (isset($_POST['insert_testomonial'])) {
 </head>
 
 <body class="bg-light">
+<?php include 'navbar.php' ?>
     <div class="container">
         <h1 class="text-center text-success mt-3" style="font-family: monotype corsiva;">Write Your Review</h1>
         <div class="row justify-content-center">
@@ -71,6 +72,7 @@ if (isset($_POST['insert_testomonial'])) {
             </form>
         </div>
     </div>
+    <?php include 'footer.php' ?>
 </body>
 
 </html>

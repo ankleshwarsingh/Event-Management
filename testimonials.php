@@ -17,7 +17,7 @@
     include 'navbar.php';
     ?>
     <!-- Header Ends -->
-    <section class="container justify-content-center">
+    <section class="container justify-content-center pb-2">
     <?php
             $sql = "select * from testomonial order by rand() limit 0,10";
             $result = mysqli_query($con, $sql);

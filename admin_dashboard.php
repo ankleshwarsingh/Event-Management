@@ -13,7 +13,7 @@ include 'link.php'
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard Of Singh Event Planner</title>
+    <title>Admin Dashboard</title>
 
 </head>
 
@@ -55,8 +55,8 @@ include 'link.php'
         </div>
         <div class="col-md-12 bg-secondary p-1 d-flex align-items-center">
             <div class="p-3">
-                <a href=""><img src="Image/g2.jpg" alt="" class="admin-image" style="width:100; object-fit:cover;"></a>
-                <p class="text-light text-center">Admin Name</p>
+                <a href="admin_dashboard.php?insert_category"><img src="Image/g2.jpg" alt="" class="admin-image" style="width:100; object-fit:cover;"></a>
+                <p class="text-light text-center"><?php echo $_SESSION['admin_username']?></p>
             </div>
             <div class="button text-center">
                 <button><a href="admin_dashboard.php?insert_category" class="nav-link text-light bg-info my-1">Insert Image Category</a></button>

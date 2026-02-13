@@ -30,12 +30,13 @@
             <div class="col-md-2">
                 <?php
                 $sqli = "SELECT * FROM services";
+                // order by rand () limit 0,22
                 if ($result = mysqli_query($con, $sqli)) {
                     if (mysqli_num_rows($result) > 0) {
                         echo '<table class="table table-bordered">';
                         echo '<thead class="bg-success text-light">';
                         echo '<tr>';
-                        echo '<th scope="col">All Services</th>';
+                        echo '<th scope="col"><a href="booking.php" style="text-decoration: none;" class="text-white">All Services</a></th>';
                         echo '</tr>';
                         echo '</thead>';
                         echo '<tbody class="bg-info text-light">';
@@ -56,30 +57,28 @@
                 } else {
                     echo "ERROR: Could not able to execute $sqli. " . mysqli_error($con);
                 }
-
                 ?>
             </div>
-            <!-- Side Navbar All Services SEnds -->
+            <!-- Side Navbar All Services Ends -->
 
 
             <!-- Main Booking Part Start -->
             <div class="col-md-10">
                 <div class="row content-align-center m-auto">
-
                     <?php
                     if (!isset($_GET['services'])) {
-                        $sql = "select * from book_services";
+                        $sql = "select * from book_services order by rand() limit 0,8";
                         $result = mysqli_query($con, $sql);
                         while ($row = mysqli_fetch_assoc($result)) {
                     ?>
-                            <div class="col-md-3 mb-2">
+                            <div class="col-md-3 col-sm-6 mb-2">
                                 <form action="cart.php" method="POST">
                                     <div class="card">
                                         <img class="card-img-top img-fluid" style="height: 300px; object-fit:cover;" src="image/<?php echo $row['service_image1']; ?>" alt="Card image cap">
                                         <div class="card-body">
                                             <h5 class="card-title"><?php echo $row['service_title']; ?></h5>
                                             <p class="card-text"><?php echo $row['description']; ?></p>
-                                            <h6 class="price"><?php echo $row['service_price']; ?><span style="color: red;">
+                                            <h6 class="price">₹ <?php echo $row['service_price']; ?>/-<span style="color: red;">
                                                     (<?php echo $row['service_discount']; ?>% off)</span></h6>
                                             <h6 class="badge badge-success">4.4 <i class="fa fa-star"></i></h6>
                                             <input type="number" name="SQuantity" value=''min='1' placeholder="Quantity" required>
@@ -88,10 +87,9 @@
                                             <input type="hidden" name="SPrice" id="" value="<?php echo $row['service_price']; ?>">
 
                                             <div>
-                                                <a href="viewmore.php" name="view_more" class="btn btn-success text-white">View More</a>
+                                                <a href="viewmore.php?id=<?php echo $row['id']; ?>" name="view_more" class="btn btn-success text-white">View Details</a>
                                                 <!-- <a type="submit" name="add_to_cart" class="btn btn-danger text-white">Add To Cart</a> -->
                                                 <input type="submit" name="add_to_cart" class="btn btn-danger text-white" value="Add To Cart">
-
                                             </div>
                                         </div>
                                     </div>
@@ -105,7 +103,7 @@
                     <?php
                     if (isset($_GET['services'])) {
                         $service_type = $_GET['services'];
-                        $sql = "select * from book_services where service_type=$service_type";
+                        $sql = "select * from book_services where service_type=$service_type order by rand () limit 0,8";
                         $result = mysqli_query($con, $sql);
                         $num_of_rows = mysqli_num_rows($result);
                         if ($num_of_rows == 0) {
@@ -113,14 +111,14 @@
                         }
                         while ($row = mysqli_fetch_assoc($result)) {
                     ?>
-                             <div class="col-md-3 mb-2">
+                             <div class="col-md-3 col-sm-6 mb-2">
                                 <form action="cart.php" method="POST">
                                     <div class="card">
                                         <img class="card-img-top img-fluid" style="height: 300px; object-fit:cover;" src="image/<?php echo $row['service_image1']; ?>" alt="Card image cap">
                                         <div class="card-body">
                                             <h5 class="card-title"><?php echo $row['service_title']; ?></h5>
                                             <p class="card-text"><?php echo $row['description']; ?></p>
-                                            <h6 class="price"><?php echo $row['service_price']; ?><span style="color: red;">
+                                            <h6 class="price">₹ <?php echo $row['service_price']; ?>/-<span style="color: red;">
                                                     (<?php echo $row['service_discount']; ?>% off)</span></h6>
                                             <h6 class="badge badge-success">4.4 <i class="fa fa-star"></i></h6>
                                             <input type="number" name="SQuantity" value=''min='1' placeholder="Quantity" required>
@@ -129,7 +127,7 @@
                                             <input type="hidden" name="SPrice" id="" value="<?php echo $row['service_price']; ?>">
 
                                             <div>
-                                                <a href="viewmore.php" name="view_more" class="btn btn-success text-white">View More</a>
+                                                <a href="viewmore.php?id=<?php echo $row['id']; ?>" name="view_more" class="btn btn-success text-white">View Details</a>
                                                 <!-- <a type="submit" name="add_to_cart" class="btn btn-danger text-white">Add To Cart</a> -->
                                                 <input type="submit" name="add_to_cart" class="btn btn-danger text-white" value="Add To Cart">
 

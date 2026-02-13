@@ -3,12 +3,10 @@ include 'link.php';
 include 'connection.php';
 if (isset($_POST['insert_image'])) {
     $image_cat = $_POST['image_category'];
-
     // Accessing Images
     $image = $_FILES['image']['name'];
     // Accessing Image Temp Name
     $tmp_image = $_FILES['image']['tmp_name'];
-
     // Checking Empty Condition
     if ($image_cat == '' or $image == '') {
         echo "<script>alert('Please Fill All The Available Fields')</script>";

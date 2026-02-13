@@ -1,5 +1,4 @@
 <?php
-session_start();
 ob_start();
 ?>
 
@@ -17,6 +16,8 @@ ob_start();
 </head>
 
 <body class="bg-light">
+
+<?php include 'navbar.php' ?>
     <?php
 
     if (isset($_POST['submit'])) {
@@ -56,7 +57,7 @@ ob_start();
 
 
 
-    <div class="container-fluid d-flex justify-content-center content-align-center pt-3">
+    <div class="container-fluid d-flex justify-content-center content-align-center pt-3 pb-2">
         <div class="row border container bg-warning py-4">
             <div class="col-md-6 ">
                 <div><img style="width: 100%;" src="image/wed.jpeg" alt=""></div>
@@ -101,7 +102,7 @@ ob_start();
 
         </div>
     </div>
-
+    <?php include 'footer.php' ?>
 
 </body>
 

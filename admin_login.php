@@ -38,13 +38,13 @@ ob_start();
                     header('location:admin_dashboard.php');
                     setcookie('emailcookie', $email, time() + 86400);
                     setcookie('passwordcookie', $password, time() + 86400);
-    
-    //             <script>
-    //                 location.replace("index.php");
-    //             </script>
-                    } else {
-                        header('location:admin_dashboard.php');
-                    }
+
+                    //             <script>
+                    //                 location.replace("index.php");
+                    //             </script>
+                } else {
+                    header('location:admin_dashboard.php?insert_category');
+                }
             } else {
                 echo "Password is Incorrect";
             }
@@ -70,18 +70,24 @@ ob_start();
                 <form action="<?php echo htmlentities($_SERVER['PHP_SELF']); ?>" method="POST">
                     <div class="row justify-content-center">
                         <div class="input-group mb-3">
-                            <span class="input-group-text" id="inputGroup-sizing-default"><i class="fa fa-envelope"></i></span>
-                            <input type="text" class="form-control" aria-label="Sizing example input" name="email" value="<?php if (isset($_COOKIE['emailcookie'])) {
-                                                                                                                                echo $_COOKIE['emailcookie'];
-                                                                                                                            } ?>" placeholder="Email ID" aria-describedby="inputGroup-sizing-default" required>
+                            <span class="input-group-text" id="inputGroup-sizing-default"><i
+                                    class="fa fa-envelope"></i></span>
+                            <input type="text" class="form-control" aria-label="Sizing example input" name="email"
+                                value="<?php if (isset($_COOKIE['emailcookie'])) {
+                                            echo $_COOKIE['emailcookie'];
+                                        } ?>"
+                                placeholder="Email ID" aria-describedby="inputGroup-sizing-default" required>
                         </div>
                     </div>
                     <div class="row justify-content-center">
                         <div class="input-group mb-3 ">
-                            <span class="input-group-text" id="inputGroup-sizing-default"><i class="fa fa-lock"></i></span>
-                            <input type="text" class="form-control" aria-label="Sizing example input" name="password" value="<?php if (isset($_COOKIE['passwordcookie'])) {
-                                                                                                                                    echo $_COOKIE['passwordcookie'];
-                                                                                                                                } ?>" placeholder="Enter Password" aria-describedby="inputGroup-sizing-default" required>
+                            <span class="input-group-text" id="inputGroup-sizing-default"><i
+                                    class="fa fa-lock"></i></span>
+                            <input type="text" class="form-control" aria-label="Sizing example input" name="password"
+                                value="<?php if (isset($_COOKIE['passwordcookie'])) {
+                                            echo $_COOKIE['passwordcookie'];
+                                        } ?>"
+                                placeholder="Enter Password" aria-describedby="inputGroup-sizing-default" required>
                         </div>
                     </div>
                     <div class="form-group">
@@ -89,7 +95,8 @@ ob_start();
                     </div>
                     <div class="row justify-content-center">
                         <div class="input-group mb-3 mt-2 justify-content-md-center">
-                            <button type="submit" name="submit" value="" class="btn btn-primary btn-lg" style="width: 340px;">Login Now</button>
+                            <button type="submit" name="submit" value="" class="btn btn-primary btn-lg"
+                                style="width: 340px;">Login Now</button>
                         </div>
                     </div>
 

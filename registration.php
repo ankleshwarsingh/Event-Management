@@ -1,5 +1,4 @@
 <?php
-session_start();
 ?>
 
 <!doctype html>
@@ -16,6 +15,8 @@ session_start();
 </head>
 
 <body class="bg-light">
+
+<?php include 'navbar.php' ?>
     <?php
 
     if (isset($_POST['submit'])) {
@@ -24,6 +25,7 @@ session_start();
         $mobile = mysqli_real_escape_string($con, $_POST['mobile']);
         $password = mysqli_real_escape_string($con, $_POST['password']);
         $cpassword = mysqli_real_escape_string($con, $_POST['cpassword']);
+        
 
         $pass = password_hash($password, PASSWORD_BCRYPT);
         $cpass = password_hash($cpassword, PASSWORD_BCRYPT);
@@ -62,7 +64,7 @@ session_start();
 
 
     <!-- <div class="container-fluid bg-warning pb-5 pt-3" style="height: 100%;"> -->
-    <div class="container-fluid d-flex justify-content-center content-align-center pt-3">
+    <div class="container-fluid d-flex justify-content-center content-align-center pt-3 pb-2">
         <div class="row border container bg-warning py-4">
             <div class="col-md-6 ">
                 <div><img style="width: 100%;" src="image/wed.jpeg" alt=""></div>
@@ -120,6 +122,7 @@ session_start();
 
         </div>
     </div>
+    <?php include 'footer.php'?>
 </body>
 
 </html>

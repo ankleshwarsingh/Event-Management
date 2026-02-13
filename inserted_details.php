@@ -14,11 +14,12 @@
 
 <body>
     <div class="container">
-        <h1 class="text-center text-success mt-3" style="font-family: monotype corsiva;">Inserted Booking Details Are Here</h1>
+        
         <?php
         $sql = "SELECT * FROM book_services";
         if ($result = mysqli_query($con, $sql)) {
             if (mysqli_num_rows($result) > 0) {
+                echo '<h1 class="text-center text-success mt-3" style="font-family: monotype corsiva;">Inserted Booking Details Are Here</h1>';
                 echo '<table class="table table-striped">';
                 echo '<thead>';
                 echo '<tr>';
@@ -50,6 +51,10 @@
                     <?php
                     echo '<td>' . $row['service_price'] . '</td>';
                     echo '<td>' . $row['service_discount']. '%' . '</td>';
+                    ?>
+                    <td><a href="update_inserted_booking_details.php?id=<?php echo $row['id']; ?>" data-toggle="tooltip" data-placement="bottom" title="Update"><i class="fa fa-edit text-success"></i></a></td>
+                    <td><a href="delete_inserted_booking_details.php?id=<?php echo $row['id']; ?>" data-toggle="tooltip" data-placement="bottom" title="Delete"><i class="fa fa-trash text-danger"></i></a></td>
+                    <?php
                     echo '</tr>';
                 }
                 echo '</tbody>';
@@ -57,7 +62,12 @@
                 // Free result set
                 mysqli_free_result($result);
             } else {
-                echo "No records found";
+                ?>
+                <h1 class='text-center text-danger'style='font-family: monotype corsiva'>
+                <?php echo "No records found <br> Please Insert Booking Details"; ?>
+                </h1>
+                <?php
+                
             }
         } else {
             echo "ERROR: Could not able to execute $sql. " . mysqli_error($con);
